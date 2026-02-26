@@ -1,0 +1,111 @@
+-- 💀 HUGO HUB - GOD MODE ONLY (ULTRA)
+
+local Players = game:GetService("Players")
+local player = Players.LocalPlayer
+
+-- REMOVE GUI ANTIGA
+if player.PlayerGui:FindFirstChild("HugoGodHub") then
+    player.PlayerGui.HugoGodHub:Destroy()
+end
+
+-- GUI
+local gui = Instance.new("ScreenGui")
+gui.Name = "HugoGodHub"
+gui.Parent = player.PlayerGui
+gui.ResetOnSpawn = false
+
+-- FRAME PRINCIPAL
+local main = Instance.new("Frame", gui)
+main.Size = UDim2.fromScale(0.35, 0.25)
+main.Position = UDim2.fromScale(0.325, 0.35)
+main.BackgroundColor3 = Color3.fromRGB(15,15,15)
+main.BorderSizePixel = 0
+main.Active = true
+main.Draggable = true
+
+local corner = Instance.new("UICorner", main)
+corner.CornerRadius = UDim.new(0,20)
+
+local stroke = Instance.new("UIStroke", main)
+stroke.Color = Color3.fromRGB(255,0,0)
+stroke.Thickness = 2
+
+-- TÍTULO
+local title = Instance.new("TextLabel", main)
+title.Size = UDim2.fromScale(1,0.25)
+title.Text = "💀 HUGO HUB"
+title.TextColor3 = Color3.fromRGB(255,255,255)
+title.BackgroundTransparency = 1
+title.Font = Enum.Font.GothamBold
+title.TextScaled = true
+
+-- STATUS
+local status = Instance.new("TextLabel", main)
+status.Position = UDim2.fromScale(0,0.25)
+status.Size = UDim2.fromScale(1,0.2)
+status.Text = "STATUS: OFF"
+status.TextColor3 = Color3.fromRGB(255,0,0)
+status.BackgroundTransparency = 1
+status.Font = Enum.Font.GothamBold
+status.TextScaled = true
+
+-- BOTÃO
+local button = Instance.new("TextButton", main)
+button.Position = UDim2.fromScale(0.1,0.55)
+button.Size = UDim2.fromScale(0.8,0.3)
+button.Text = "GOD MODE : OFF"
+button.Font = Enum.Font.GothamBold
+button.TextScaled = true
+button.BackgroundColor3 = Color3.fromRGB(120,0,0)
+button.TextColor3 = Color3.fromRGB(255,255,255)
+
+local corner2 = Instance.new("UICorner", button)
+corner2.CornerRadius = UDim.new(0,15)
+
+-- VARIÁVEIS
+local god = false
+local oldHealth = 100
+
+local function getHumanoid()
+    local char = player.Character or player.CharacterAdded:Wait()
+    return char:WaitForChild("Humanoid")
+end
+
+local function setGod(state)
+    local hum = getHumanoid()
+
+    if state then
+        oldHealth = hum.MaxHealth
+        hum.MaxHealth = math.huge
+        hum.Health = hum.MaxHealth
+    else
+        hum.MaxHealth = oldHealth
+        hum.Health = oldHealth
+    end
+end
+
+button.MouseButton1Click:Connect(function()
+    god = not god
+
+    if god then
+        button.Text = "GOD MODE : ON"
+        button.BackgroundColor3 = Color3.fromRGB(0,170,0)
+        status.Text = "STATUS: ON"
+        status.TextColor3 = Color3.fromRGB(0,255,0)
+        setGod(true)
+    else
+        button.Text = "GOD MODE : OFF"
+        button.BackgroundColor3 = Color3.fromRGB(120,0,0)
+        status.Text = "STATUS: OFF"
+        status.TextColor3 = Color3.fromRGB(255,0,0)
+        setGod(false)
+    end
+end)
+
+-- REAPLICA AO MORRER
+player.CharacterAdded:Connect(function()
+    if god then
+        task.wait(1)
+        setGod(true)
+    end
+end)
